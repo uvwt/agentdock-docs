@@ -54,7 +54,7 @@ Do not append `/mcp`.
 
 On macOS or Windows, make sure the optional `cloudflared` component is installed, open **Settings / Advanced connections → Fixed domain**, then enter the HTTPS public address and Tunnel Token.
 
-On Linux, rerun the installer and choose the existing Cloudflare-domain option.
+On Linux or a macOS command-line install, rerun the installer with `--reconfigure` and choose the existing Cloudflare-domain option. Check `--help` first: `--reconfigure` is in the current `main` script and not in the v1.2.0 release script; if your script does not support it, use the explicit connection options listed by that script. See [Linux and servers](./linux.md) for version checks and defaults.
 
 For Docker, add:
 

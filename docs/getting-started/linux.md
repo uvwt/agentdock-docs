@@ -67,13 +67,20 @@ Keep the SSH session open, then connect your local client to `http://127.0.0.1:8
 
 ## Optional: Create public address
 
-The default installation allows local access only. When connecting from ChatGPT, mobile devices, or other remote clients, rerun interactive installation:
+The default installation allows local access only. To add NexusDock or Cloudflare Tunnel connectivity later, run the installer again with connection options; on an already-configured installation, a plain rerun keeps the current settings and does not ask again.
+
+To change connection settings interactively, use an installer script that supports `--reconfigure`. Download the current script and check `--help` first:
 
 ```bash
-sudo sh /tmp/install-agentdock.sh
+curl -fsSL https://raw.githubusercontent.com/uvwt/agentdock/main/scripts/install/install.sh \
+  -o /tmp/install-agentdock.sh
+sh /tmp/install-agentdock.sh --help
+sudo sh /tmp/install-agentdock.sh --reconfigure
 ```
 
-The installer asks if you have a Cloudflare-managed domain:
+`--reconfigure` is available in the current `main` installer, not in the v1.2.0 release script (which rejects it as an unknown option). If your script does not list it in `--help`, use the explicit connection options shown by that script, or obtain a newer installer. Reconfiguring keeps user data and asks for NexusDock and Tunnel settings again; pairing again requires a fresh code and replaces the node identity, `--nexus none` skips pairing and keeps the existing identity, and `--tunnel none` disables the Tunnel.
+
+The installer asks whether you have a Cloudflare-managed domain:
 
 - No domain: automatically creates a temporary `trycloudflare.com` address for quick testing.
 - Have a domain: complete the [Public access](../operations/public-access.md), then enter the resulting HTTPS public origin and Tunnel Token when the installer asks.
@@ -92,6 +99,20 @@ sudo /opt/agentdock/bin/agentdock update
 ```
 
 Tasks, Skills, configuration, and working directories are preserved. Rerun the installer only when you need to repair the installation or change installation options.
+
+## Everyday commands
+
+For the default installation from this page, run these as root; `agentdock` is linked at `/usr/local/bin/agentdock` (use `/opt/agentdock/bin/agentdock` if it is not in `PATH`):
+
+```bash
+sudo systemctl status agentdock --no-pager
+sudo systemctl restart agentdock
+sudo agentdock nexus pair --endpoint https://mcp.nexusdock.co --code '<pairing-code>'
+sudo agentdock nexus status
+sudo agentdock tunnel status
+```
+
+OpenRC uses `sudo rc-service agentdock status` and `sudo rc-service agentdock restart`. For changing the connection, keeping data during uninstall, or removing everything, see [Linux and servers](../operations/linux.md).
 
 ## Next steps
 

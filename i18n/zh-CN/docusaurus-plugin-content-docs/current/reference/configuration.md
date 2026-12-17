@@ -90,7 +90,14 @@ OAuth：
 - `agentdock component <status|install|update|uninstall> cloudflared`：管理可选的 `cloudflared` 组件。
 - `agentdock nexus pair` / `agentdock nexus status`：执行 NexusDock 配对或查看配对状态。
 
-标准安装下，`service`、`tunnel`、`component` 和 `nexus` 会自动解析平台默认运行目录；自定义目录或多实例部署可通过 `AGENTDOCK_RUNTIME_ROOT` 或 `--runtime-root <dir>` 指定。
+对于操作已安装部署的命令（`service`、`tunnel`、`component`、`nexus` 和 `uninstall`），运行配置目录按以下顺序解析：`--runtime-root <dir>`、`AGENTDOCK_RUNTIME_ROOT`、平台默认目录（Linux 为 `/etc/agentdock`，macOS 为 `~/Library/Application Support/AgentDock`，Windows 为 `%LOCALAPPDATA%\AgentDock`）。标准安装使用平台默认目录；自定义路径和多实例部署需要显式指定。在 Linux 上，`nexus pair` 和 `nexus status` 还会从运行服务的定义中读取 `AGENTDOCK_HOME`，除非显式传入 `--agentdock-home` 或 `AGENTDOCK_HOME`。
+
+安装脚本和 CLI 职责不同，支持的参数也随版本变化：
+
+- Unix `install.sh` 负责安装和修复部署。`sh install.sh --uninstall` 移除程序、服务与运行配置（macOS 命令行安装执行卸载时总会移除运行配置），保留用户状态和默认工作目录；Linux 可加 `--purge-config` 删除 `agentdock.env` 等运行配置，或加 `--purge-data` 连同用户状态和默认工作目录一起删除。`--reconfigure` 位于当前 `main` 分支脚本中，v1.2.0 正式版脚本没有：它会重新询问 NexusDock 与 Tunnel 设置，重新配对需要新的配对码并会替换节点身份，`--nexus none` 保留现有身份，`--tunnel none` 关闭 Tunnel。请用 `sh install.sh --help` 确认脚本支持哪些参数。Windows 不使用这些 Unix 参数，而使用安装程序、控制面板或开始菜单中的卸载程序。
+- `agentdock uninstall` 面向显式指定或高级布局，需要 `--install-root <dir>` 等参数，并支持 `--purge-config` 或 `--purge-data`。`agentdock uninstall --purge` 是当前 `main` 分支 CLI 的便捷入口（v1.2.0 没有），效果等同于 `--purge-data`，并从落盘的安装状态读取路径。请用 `agentdock uninstall --help` 确认当前二进制支持的参数。`--purge` 的自动发现只检查可执行文件所在目录及其祖先目录和平台默认安装根目录；标准 Linux 布局的安装状态位于 `/etc/agentdock`，因此可能停下来并要求显式传路径。遇到这种情况请改用安装脚本卸载命令，不要手删文件。`--purge-data` 和 `--purge` 均不可恢复，执行前先备份状态和工作目录。
+
+`agentdock install ...` 子命令及其参数是安装脚本调用的安装引擎内部接口，不属于日常操作命令。
 
 NexusDock 配对保存为设备身份，不属于普通运行环境变量。见 [连接 AgentDock](../operations/nexusdock-connect.md)。
 

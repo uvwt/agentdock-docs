@@ -67,11 +67,18 @@ ssh -L 8765:127.0.0.1:8765 <用户名>@<服务器地址>
 
 ## 可选：创建公网地址
 
-上面的默认安装只允许本机访问。需要从 ChatGPT、手机或其他设备连接时，重新运行交互安装：
+上面的默认安装只允许本机访问。之后需要增加 NexusDock 或 Cloudflare Tunnel 连接时，可以带连接参数重新运行安装脚本；对已完成配置的安装，普通重跑会保留当前设置，不会重新询问。
+
+需要交互式修改连接设置时，请使用支持 `--reconfigure` 的安装脚本。先下载当前脚本并检查 `--help`：
 
 ```bash
-sudo sh /tmp/install-agentdock.sh
+curl -fsSL https://raw.githubusercontent.com/uvwt/agentdock/main/scripts/install/install.sh \
+  -o /tmp/install-agentdock.sh
+sh /tmp/install-agentdock.sh --help
+sudo sh /tmp/install-agentdock.sh --reconfigure
 ```
+
+`--reconfigure` 位于当前 `main` 分支的安装脚本中，v1.2.0 正式版脚本不包含该参数（会把它当作未知参数拒绝）。如果 `--help` 中没有列出它，请使用该脚本显示的显式连接参数，或获取更新的安装脚本。重配会保留用户数据，并重新询问 NexusDock 与 Tunnel 设置；重新配对需要新的一次性配对码并会替换节点身份，`--nexus none` 跳过配对并保留现有身份，`--tunnel none` 关闭 Tunnel。
 
 安装器会询问是否已有接入 Cloudflare 的域名：
 
@@ -92,6 +99,20 @@ sudo /opt/agentdock/bin/agentdock update
 ```
 
 任务、Skill、配置和工作目录会保留。只有需要修复安装或调整安装选项时，再重新运行安装器。
+
+## 日常命令
+
+对于本页的默认安装，使用 root 权限运行以下命令；`agentdock` 已链接到 `/usr/local/bin/agentdock`（如果不在 `PATH` 中，请使用 `/opt/agentdock/bin/agentdock`）：
+
+```bash
+sudo systemctl status agentdock --no-pager
+sudo systemctl restart agentdock
+sudo agentdock nexus pair --endpoint https://mcp.nexusdock.co --code '<pairing-code>'
+sudo agentdock nexus status
+sudo agentdock tunnel status
+```
+
+OpenRC 使用 `sudo rc-service agentdock status` 和 `sudo rc-service agentdock restart`。修改连接、保留数据卸载或彻底删除，见 [Linux 与服务器](../operations/linux.md)。
 
 ## 按需继续
 

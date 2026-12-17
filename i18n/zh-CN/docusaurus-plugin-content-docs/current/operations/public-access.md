@@ -54,7 +54,7 @@ https://agent.example.com
 
 macOS 或 Windows 确认已安装可选组件 `cloudflared` 后，打开 **设置 / 高级连接 → 固定域名**，填写 HTTPS 公网地址和 Tunnel Token。
 
-Linux 可以重新运行安装器，选择已有 Cloudflare 域名的选项。
+Linux 或 macOS 命令行安装可以带 `--reconfigure` 重新运行安装脚本，并选择已有 Cloudflare 域名的选项。先检查 `--help`：`--reconfigure` 位于当前 `main` 分支脚本中，v1.2.0 正式版脚本没有；如果脚本不支持，请使用该脚本列出的显式连接参数。版本确认和默认值见 [Linux 与服务器](./linux.md)。
 
 Docker 在 `.env` 中加入：
 

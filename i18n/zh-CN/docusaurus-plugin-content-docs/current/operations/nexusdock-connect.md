@@ -17,7 +17,7 @@ Linux、服务器或其他命令行环境可执行控制台给出的配对命令
 sudo agentdock nexus pair --endpoint https://mcp.nexusdock.co --code <pairing-code>
 ```
 
-自托管部署请把 `https://mcp.nexusdock.co` 替换为你自己的 NexusDock HTTPS 地址。在标准 Linux 服务安装中，执行 `sudo agentdock nexus pair` 会自动解析服务对应的 `AGENTDOCK_HOME`，并在保存设备身份后自动重启 systemd/OpenRC 服务（如需暂不重启可附加 `--no-restart`）。
+自托管部署请把 `https://mcp.nexusdock.co` 替换为你自己的 NexusDock HTTPS 地址。在标准 Linux 服务安装中，执行 `sudo agentdock nexus pair` 会自动解析服务对应的 `AGENTDOCK_HOME`，并在保存设备身份后自动重启 systemd/OpenRC 服务（如需暂不重启可附加 `--no-restart`）。用 `sudo agentdock nexus status` 查看配对状态。需要替换本地节点身份时，请用新的配对码重新执行 `sudo agentdock nexus pair`，或使用当前 `main` 分支安装脚本的 `--reconfigure` 流程（v1.2.0 正式版脚本没有 `--reconfigure`，可先用 `sh install.sh --help` 确认）；`--nexus none` 会跳过配对并保留当前身份。见 [Linux 与服务器](./linux.md)。
 
 配对后 AgentDock 会在本地保存 Device Token 并主动向外连接 NexusDock，因此设备本身不需要开放公网入站端口。你也可以在 NexusDock 控制台为每台设备填写可选的 **设备用途描述**，该描述会透出到 `agentdock_context`，方便 AI 识别应该操作哪台机器。
 

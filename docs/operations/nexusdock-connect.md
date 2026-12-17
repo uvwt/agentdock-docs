@@ -17,7 +17,7 @@ On Linux, servers, or other command-line environments, run the pairing command s
 sudo agentdock nexus pair --endpoint https://mcp.nexusdock.co --code <pairing-code>
 ```
 
-For self-hosted instances, replace `https://mcp.nexusdock.co` with your own NexusDock HTTPS origin. On standard Linux service installations, running `sudo agentdock nexus pair` resolves the service's `AGENTDOCK_HOME` automatically and restarts the systemd/OpenRC service for you (pass `--no-restart` if you only want to save the device identity first).
+For self-hosted instances, replace `https://mcp.nexusdock.co` with your own NexusDock HTTPS origin. On standard Linux service installations, running `sudo agentdock nexus pair` resolves the service's `AGENTDOCK_HOME` automatically and restarts the systemd/OpenRC service for you (pass `--no-restart` if you only want to save the device identity first). Check pairing with `sudo agentdock nexus status`. To replace the local node identity, run `sudo agentdock nexus pair` again with a fresh code or use the installer `--reconfigure` flow on the current `main` script (`--reconfigure` is not in the v1.2.0 release script; confirm with `sh install.sh --help`); `--nexus none` skips pairing and keeps the current identity. See [Linux and servers](./linux.md).
 
 After pairing, AgentDock saves its Device Token locally and connects outbound to NexusDock—no public inbound port is required on the device. You can also add an optional **device purpose description** in the NexusDock console so `agentdock_context` tells AI clients what each machine is for.
 
